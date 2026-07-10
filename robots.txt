@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rethabilebridgetvelelo.github.io/velelo-technology/sitemap.xml
