@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Velelo Technology | Smart Systems. Seamless Growth.</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+  :root{
+    --teal:#12312c;
+    --teal-dark:#0b201c;
+    --gold:#b58a3d;
+    --gold-light:#d9b872;
+    --cream:#f6f1e7;
+    --ink:#1f1a12;
+    --serif: "Playfair Display", Georgia, "Times New Roman", serif;
+    --sans: "Helvetica Neue", Arial, sans-serif;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:var(--sans); color:var(--ink); background:var(--cream); line-height:1.6;}
+  img,svg{display:block; max-width:100%;}
+  a{text-decoration:none; color:inherit;}
+  .container{max-width:1120px; margin:0 auto; padding:0 32px;}
+  .btn{
+    display:inline-block; padding:14px 30px; font-size:0.8rem; letter-spacing:2px;
+    text-transform:uppercase; font-weight:600; border:1px solid transparent; cursor:pointer;
+    transition:all .25s ease;
+  }
+  .btn-dark{background:var(--teal); color:var(--cream);}
+  .btn-dark:hover{background:var(--teal-dark);}
+  .btn-outline{background:transparent; border-color:var(--cream); color:var(--cream);}
+  .btn-outline:hover{background:var(--cream); color:var(--teal);}
+
+  /* NAV */
+  header{
+    position:sticky; top:0; z-index:50; background:rgba(246,241,231,0.95);
+    backdrop-filter:blur(6px); border-bottom:1px solid rgba(31,26,18,0.08);
+  }
+  nav{display:flex; align-items:center; justify-content:space-between; padding:20px 32px;}
+  .logo{font-family:var(--serif); font-size:1.3rem; letter-spacing:3px; text-transform:uppercase;}
+  .nav-links{display:flex; gap:36px; font-size:0.78rem; letter-spacing:2px; text-transform:uppercase;}
+  .nav-links a{position:relative; padding-bottom:4px;}
+  .nav-links a::after{
+    content:""; position:absolute; left:0; bottom:0; width:0; height:1px; background:var(--gold);
+    transition:width .25s ease;
+  }
+  .nav-links a:hover::after{width:100%;}
+  .nav-toggle{display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer;}
+  .nav-toggle span{width:24px; height:2px; background:var(--ink);}
+
+  /* HERO */
+  .hero{
+    position:relative; min-height:78vh; display:flex; align-items:center; justify-content:center;
+    text-align:center; color:#fff; overflow:hidden;
+    background:
+      linear-gradient(180deg, rgba(11,32,28,0.4), rgba(11,32,28,0.8)),
+      radial-gradient(ellipse at 30% 20%, #3c5a52 0%, transparent 55%),
+      linear-gradient(135deg, #24443c 0%, #16332c 45%, #0b201c 100%);
+  }
+  .hero-content h1{
+    font-family:var(--serif); font-weight:600; font-size:clamp(2rem, 5vw, 3.4rem);
+    letter-spacing:2px; line-height:1.25; text-transform:uppercase;
+  }
+  .hero-content p{margin-top:18px; font-size:1rem; letter-spacing:1px; opacity:0.9;}
+  .hero-content{padding:0 24px;}
+
+  /* INTRO / GOLD BAND (Our Story) */
+  .intro{background:linear-gradient(150deg, var(--gold-light), var(--gold) 60%, #a37c33); padding:80px 0;}
+  .intro-grid{display:grid; grid-template-columns:0.9fr 1.1fr; gap:56px; align-items:center;}
+  .portrait{
+    aspect-ratio:3/4; box-shadow:0 20px 40px rgba(0,0,0,0.25); overflow:hidden;
+  }
+  .portrait img{
+    width:100%; height:100%; object-fit:cover; object-position:center top;
+  }
+  .intro-text{background:rgba(246,241,231,0.92); padding:44px; box-shadow:0 15px 30px rgba(0,0,0,0.12);}
+  .intro-text h2{font-family:var(--serif); font-size:1.9rem; margin-bottom:6px;}
+  .intro-text .sub{font-size:0.85rem; letter-spacing:2px; text-transform:uppercase; color:var(--teal); margin-bottom:18px;}
+  .intro-text p{font-size:0.95rem; margin-bottom:18px; color:#3a3226;}
+  .intro-text p:last-of-type{margin-bottom:24px;}
+
+  /* SERVICES */
+  .services{background:var(--teal); color:var(--cream); padding:90px 0;}
+  .section-label{
+    font-family:var(--serif); font-size:2.1rem; color:var(--gold-light);
+    text-transform:uppercase; letter-spacing:2px; margin-bottom:20px;
+  }
+  .services-grid{display:grid; grid-template-columns:1.1fr 0.9fr; gap:56px; align-items:center;}
+  .services-grid p{opacity:0.85; margin-bottom:28px; max-width:46ch;}
+  .service-list{display:grid; gap:18px; margin-top:10px;}
+  .service-item{
+    display:flex; gap:16px; align-items:flex-start; padding-bottom:18px;
+    border-bottom:1px solid rgba(246,241,231,0.15);
+  }
+  .service-item .num{font-family:var(--serif); color:var(--gold-light); font-size:1.1rem;}
+  .service-item h3{font-size:1rem; letter-spacing:1px; text-transform:uppercase; margin-bottom:4px;}
+  .service-item p{font-size:0.88rem; opacity:0.75; margin:0;}
+  .services-art{
+    aspect-ratio:4/5; background:linear-gradient(145deg, #d9b872, #b58a3d 55%, #7a5f2c);
+    position:relative; overflow:hidden; border:1px solid rgba(217,184,114,0.4);
+  }
+  .services-art img{
+    width:100%; height:100%; object-fit:cover; object-position:top;
+  }
+  .showcase-caption{
+    margin-top:14px; text-align:center; font-size:0.78rem; letter-spacing:1.5px;
+    text-transform:uppercase; color:var(--gold-light); opacity:0.85;
+  }
+
+  /* OPENING / SPLIT */
+  .opening{background:var(--cream); padding:90px 0;}
+  .opening-grid{display:grid; grid-template-columns:0.9fr 1.1fr; gap:56px; align-items:center;}
+  .opening-imgs{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  .opening-imgs div{aspect-ratio:3/4; background:linear-gradient(160deg, #e6dcc6, #cbb98c); overflow:hidden;}
+  .opening-imgs div:nth-child(2){margin-top:32px; background:linear-gradient(160deg, #12312c, #2c4a42);}
+  .opening-imgs img{width:100%; height:100%; object-fit:cover;}
+  .opening h2{font-family:var(--serif); font-size:2rem; margin-bottom:18px; text-transform:uppercase; letter-spacing:1px;}
+  .opening p{color:#4a4232; margin-bottom:26px; max-width:52ch;}
+
+  /* TESTIMONIALS */
+  .testimonials{
+    background:linear-gradient(150deg, var(--gold-light), var(--gold) 55%, #a37c33);
+    padding:90px 0; text-align:center;
+  }
+  .testimonials h2{
+    font-family:var(--serif); text-transform:uppercase; letter-spacing:3px;
+    font-size:1.8rem; color:var(--teal-dark); margin-bottom:50px;
+  }
+  .testi-grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:24px;}
+  .testi-card{
+    background:rgba(246,241,231,0.92); padding:28px 24px; text-align:left; font-size:0.9rem;
+    color:#3a3226; box-shadow:0 12px 24px rgba(0,0,0,0.1);
+  }
+  .testi-card.featured{transform:translateY(-14px); border:1px solid rgba(255,255,255,0.6);}
+  .testi-avatar{
+    width:44px; height:44px; border-radius:50%; background:var(--teal); color:var(--gold-light);
+    display:flex; align-items:center; justify-content:center; font-family:var(--serif); font-size:1rem;
+    margin-bottom:14px;
+  }
+  .testi-name{font-weight:700; margin-top:14px; font-size:0.85rem; letter-spacing:1px;}
+  .cta-wrap{margin-top:56px;}
+
+  /* FOOTER */
+  footer{background:var(--teal-dark); color:rgba(246,241,231,0.7); padding:48px 0; text-align:center; font-size:0.82rem;}
+  footer .logo{color:var(--cream); margin-bottom:12px; display:block;}
+  footer a:hover{color:var(--gold-light);}
+
+  /* BOOKING MODAL */
+  .modal-overlay{
+    position:fixed; inset:0; background:rgba(0,0,0,0.65); display:none;
+    align-items:center; justify-content:center; z-index:100; padding:20px;
+  }
+  .modal-overlay.open{display:flex;}
+  .modal-box{
+    width:100%; max-width:440px; max-height:90vh; overflow-y:auto;
+    background:linear-gradient(150deg, #3a3a3d 0%, #16161a 45%, #050505 100%);
+    border:1px solid rgba(192,192,192,0.35);
+    box-shadow:0 30px 60px rgba(0,0,0,0.5);
+    padding:40px 36px; position:relative; color:#e8e8ea;
+  }
+  .modal-close{
+    position:absolute; top:16px; right:18px; background:none; border:none;
+    color:#c0c0c5; font-size:1.4rem; cursor:pointer; line-height:1;
+  }
+  .modal-close:hover{color:#fff;}
+  .modal-box h3{
+    font-family:var(--serif); font-size:1.5rem; letter-spacing:1px; text-transform:uppercase;
+    margin-bottom:6px; background:linear-gradient(120deg, #f2f2f4, #b8b8bd 60%, #8a8a90);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .modal-box .modal-sub{font-size:0.85rem; color:#a8a8ae; margin-bottom:26px;}
+  .modal-box label{
+    display:block; font-size:0.72rem; letter-spacing:1.5px; text-transform:uppercase;
+    color:#b8b8bd; margin-bottom:6px;
+  }
+  .modal-field{margin-bottom:18px;}
+  .modal-box input, .modal-box textarea{
+    width:100%; padding:12px 14px; background:rgba(255,255,255,0.05);
+    border:1px solid rgba(192,192,192,0.3); color:#f2f2f4; font-family:var(--sans);
+    font-size:0.9rem; outline:none; transition:border-color .2s ease;
+  }
+  .modal-box input:focus, .modal-box textarea:focus{border-color:#c0c0c5;}
+  .modal-box textarea{resize:vertical; min-height:90px;}
+  .modal-submit{
+    width:100%; margin-top:6px; padding:14px; border:1px solid #c0c0c5;
+    background:linear-gradient(120deg, #f2f2f4, #b8b8bd 60%, #8a8a90);
+    color:#111; font-weight:700; font-size:0.8rem; letter-spacing:2px; text-transform:uppercase;
+    cursor:pointer; transition:opacity .2s ease;
+  }
+  .modal-submit:hover{opacity:0.85;}
+  .modal-note{font-size:0.72rem; color:#8a8a90; margin-top:14px; text-align:center;}
+
+  @media (max-width:860px){
+    .intro-grid, .services-grid, .opening-grid{grid-template-columns:1fr;}
+    .opening-grid{direction:rtl;}
+    .opening-grid > *{direction:ltr;}
+    .testi-grid{grid-template-columns:1fr;}
+    .testi-card.featured{transform:none;}
+    .nav-links{
+      position:absolute; top:100%; left:0; right:0; background:var(--cream); flex-direction:column;
+      padding:20px 32px; display:none; gap:20px; border-bottom:1px solid rgba(31,26,18,0.08);
+    }
+    .nav-links.open{display:flex;}
+    .nav-toggle{display:flex;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="container">
+    <a href="#" class="logo">Velelo Technology</a>
+    <div class="nav-links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#story">Our Story</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <h1>Smart Systems.<br>Seamless Growth.</h1>
+    <p>Business systems and IT solutions built by someone who knows what it takes to build from nothing.</p>
+  </div>
+</section>
+
+<section class="intro" id="story">
+  <div class="container intro-grid">
+    <div class="portrait"><img src="portrait.png" alt="Rethabile Velelo"></div>
+    <div class="intro-text">
+      <p class="sub">Our Story</p>
+      <h2>Founded on Resilience</h2>
+      <p>My name is Rethabile Velelo, born and bred in Bloemfontein. I didn't have the privilege of a bursary or funded studies. My mother took out loans so I could pursue a Bachelor of Information Technology in Business Systems, and my grandmother stepped in to help carry the load. I graduated, but in 2026, I lost my mother to cancer. She had given everything for my education, and I knew I had to stand up and turn our sacrifices into something real.</p>
+      <p>After facing rejection after rejection in the job market and bursaries, and also seeing how deeply South African youth struggle to find work, I decided to stop waiting for opportunity and create it myself. That's why I started Velelo Technology, to build the future my mothers believed in, and to open doors for others facing the same struggle.</p>
+      <button type="button" class="btn btn-dark" onclick="openBookingModal()">Book a Consultation</button>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="container services-grid">
+    <div>
+      <h2 class="section-label">Our Services</h2>
+      <p>Practical, business-focused IT solutions, built to solve real problems, not sell buzzwords.</p>
+      <div class="service-list">
+        <div class="service-item">
+          <span class="num">01</span>
+          <div>
+            <h3>Business Systems Consulting</h3>
+            <p>Analyzing and streamlining how your business runs, from processes to platforms.</p>
+          </div>
+        </div>
+        <div class="service-item">
+          <span class="num">02</span>
+          <div>
+            <h3>Software &amp; Web Development</h3>
+            <p>Custom websites, tools, and systems built around what your business actually needs.</p>
+          </div>
+        </div>
+        <div class="service-item">
+          <span class="num">03</span>
+          <div>
+            <h3>IT Support &amp; Infrastructure</h3>
+            <p>Reliable setup, maintenance, and troubleshooting so technology never holds you back.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="services-showcase">
+      <div class="services-art">
+        <img src="citibug-dashboard.png" alt="Citi Bug fleet management dashboard built by Velelo Technology">
+      </div>
+      <p class="showcase-caption">Citi Bug — Fleet Management Dashboard</p>
+    </div>
+  </div>
+</section>
+
+<section class="opening">
+  <div class="container opening-grid">
+    <div class="opening-imgs">
+      <div><img src="founder.jpg" alt="Rethabile Velelo, founder of Velelo Technology"></div>
+      <div><img src="team.png" alt="The Velelo Technology team"></div>
+    </div>
+    <div>
+      <h2>Built By Someone Who Understands the Struggle</h2>
+      <p>Every business we take on gets more than technical work because it gets someone who understands what it means to build without a safety net. We partner with founders and small businesses to make technology work for them, not against their budget.</p>
+      <button type="button" class="btn btn-dark" onclick="openBookingModal()">Get Started</button>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials">
+  <div class="container">
+    <h2>Testimonials</h2>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-avatar">S</div>
+        <p>"Velelo Technology took the time to actually understand our business before touching a single line of code."</p>
+        <p class="testi-name">— Sarah B.</p>
+      </div>
+      <div class="testi-card featured">
+        <div class="testi-avatar">R</div>
+        <p>"Working with Rethabile gave our small business the systems and structure we didn't know we needed."</p>
+        <p class="testi-name">— Roberta M.</p>
+      </div>
+      <div class="testi-card">
+        <div class="testi-avatar">D</div>
+        <p>"Practical, honest, and reliable — exactly what a growing business needs from an IT partner."</p>
+        <p class="testi-name">— Dania B.</p>
+      </div>
+    </div>
+    <div class="cta-wrap">
+      <button type="button" class="btn btn-outline" id="contact" onclick="openBookingModal()">Book a Consultation</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="logo">Velelo Technology</span>
+  <p>&copy; <span id="year"></span> Velelo Technology. All rights reserved.</p>
+  <p><a href="mailto:velelotechnology@gmail.com">velelotechnology@gmail.com</a> &nbsp;|&nbsp; <a href="tel:+27646785516">064 678 5516</a></p>
+</footer>
+
+<div class="modal-overlay" id="bookingModal">
+  <div class="modal-box">
+    <button type="button" class="modal-close" onclick="closeBookingModal()" aria-label="Close">&times;</button>
+    <h3>Book a Consultation</h3>
+    <p class="modal-sub">Tell us a bit about your business and we'll get back to you.</p>
+    <form action="https://formsubmit.co/velelotechnology@gmail.com" method="POST">
+      <input type="hidden" name="_subject" value="New Consultation Request - Velelo Technology">
+      <input type="hidden" name="_template" value="table">
+      <div class="modal-field">
+        <label for="bookingName">Name</label>
+        <input type="text" id="bookingName" name="name" required>
+      </div>
+      <div class="modal-field">
+        <label for="bookingPhone">Number</label>
+        <input type="tel" id="bookingPhone" name="phone" required>
+      </div>
+      <div class="modal-field">
+        <label for="bookingEmail">Email</label>
+        <input type="email" id="bookingEmail" name="email" required>
+      </div>
+      <div class="modal-field">
+        <label for="bookingMessage">Message</label>
+        <textarea id="bookingMessage" name="message" required></textarea>
+      </div>
+      <button type="submit" class="modal-submit">Send Request</button>
+      <p class="modal-note">Sent straight to velelotechnology@gmail.com</p>
+    </form>
+  </div>
+</div>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const toggle = document.getElementById('navToggle');
+  const links = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => links.classList.toggle('open'));
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+
+  const bookingModal = document.getElementById('bookingModal');
+  function openBookingModal(){ bookingModal.classList.add('open'); }
+  function closeBookingModal(){ bookingModal.classList.remove('open'); }
+  bookingModal.addEventListener('click', (e) => { if (e.target === bookingModal) closeBookingModal(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeBookingModal(); });
+</script>
+
+</body>
+</html>
